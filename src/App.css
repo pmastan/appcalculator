@@ -88,7 +88,7 @@ body::after {
 ================================= */
 
 .calc-wrapper {
-  width: 380px;
+  width: 320px;
 
   border-radius: 30px;
 
@@ -110,25 +110,15 @@ body::after {
 ================================= */
 
 .calc-header {
-
-  padding: 25px;
-
+  padding: 16px 18px;
   display: flex;
-
   justify-content: space-between;
-
   align-items: center;
 }
 
 .brand {
-
-  font-size: 30px;
-
-  font-weight: 800;
-
-  color: white;
-
-  letter-spacing: 1px;
+  font-size: 24px;
+  font-weight: 700;
 }
 
 .brand .accent {
@@ -165,15 +155,11 @@ Display
 ================================= */
 
 .display-area {
-
-  padding: 30px;
-
-  background: rgba(255, 255, 255, .05);
-
+  padding: 18px;
+  min-height: 90px;
+  background: rgba(255,255,255,.05);
   border-top: 1px solid rgba(255,255,255,.05);
-
   border-bottom: 1px solid rgba(255,255,255,.05);
-
   text-align: right;
 }
 
@@ -181,7 +167,7 @@ Display
 
   color: #9ca3af;
 
-  font-size: 15px;
+  font-size: 13px;
 
   min-height: 22px;
 
@@ -189,14 +175,10 @@ Display
 }
 
 .result-line {
-
-  margin-top: 10px;
-
-  font-size: 52px;
-
-  color: white;
-
+  margin-top: 6px;
+  font-size: 38px;
   font-weight: 700;
+  color: white;
 }
 
 .result-line.pulsing {
@@ -220,39 +202,23 @@ Buttons
 ================================= */
 
 .button-grid {
-
   display: grid;
-
-  grid-template-columns: repeat(4,1fr);
-
-  gap: 15px;
-
-  padding: 25px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 16px;
 }
-
 /* ==============================
 Button
 ================================= */
-
 .calc-btn {
-
-  height: 70px;
-
-  border-radius: 18px;
-
-  border: none;
-
-  cursor: pointer;
-
-  font-size: 22px;
-
+  height: 55px;
+  border-radius: 14px;
+  font-size: 18px;
   font-weight: 600;
-
   transition: .25s;
-
+  border: none;
+  cursor: pointer;
   color: white;
-
-  backdrop-filter: blur(15px);
 }
 
 .calc-btn:active {
@@ -335,12 +301,8 @@ History
 ================================= */
 
 .history-panel {
-
-  max-height: 420px;
-
+  max-height: 330px;
   overflow-y: auto;
-
-  background: rgba(255,255,255,.05);
 }
 
 .history-head {
@@ -470,6 +432,13 @@ History
   color: #9ca3af;
 }
 
+.interest-overlay
+.interest-modal
+.input-group
+.modal-buttons
+.cancel-btn
+.calculate-btn
+
 /* ==============================
 Scrollbar
 ================================= */
@@ -489,29 +458,172 @@ Scrollbar
 /* ==============================
 Responsive
 ================================= */
-
 @media (max-width:480px){
 
-.calc-wrapper{
+  .calc-wrapper{
+    width:100%;
+    max-width:300px;
+  }
 
-width:100%;
+  .display-area{
+    padding:16px;
+  }
 
-max-width:360px;
+  .result-line{
+    font-size:34px;
+  }
+
+  .calc-btn{
+    height:50px;
+    font-size:17px;
+  }
+
+  .button-grid{
+    gap:8px;
+    padding:12px;
+  }
 
 }
 
-.result-line{
 
-font-size:42px;
+/* ==============================
+   Interest Modal
+================================= */
 
+.interest-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
 }
 
-.calc-btn{
-
-height:65px;
-
-font-size:20px;
-
+.interest-modal {
+  width: 360px;
+  max-width: 90%;
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
+  animation: popup .25s ease;
 }
 
+@keyframes popup {
+  from {
+    opacity: 0;
+    transform: scale(.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.interest-modal h2 {
+  text-align: center;
+  color: white;
+  font-size: 26px;
+  margin-bottom: 25px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.input-group label {
+  color: #d1d5db;
+  font-size: 14px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.input-group input {
+  height: 48px;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  padding: 0 15px;
+  font-size: 16px;
+  color: white;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  transition: .3s;
+}
+
+.input-group input::placeholder {
+  color: #9ca3af;
+}
+
+.input-group input:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 10px rgba(0,229,255,.5);
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.cancel-btn,
+.calculate-btn {
+  flex: 1;
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.cancel-btn {
+  background: rgba(255,255,255,.08);
+  color: white;
+}
+
+.cancel-btn:hover {
+  background: rgba(255,255,255,.15);
+}
+
+.calculate-btn {
+  background: linear-gradient(135deg, #00e5ff, #3b82f6);
+  color: white;
+}
+
+.calculate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(0,229,255,.6);
+}
+
+@media (max-width: 480px) {
+
+  .interest-modal {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .interest-modal h2 {
+    font-size: 22px;
+  }
+
+  .input-group input {
+    height: 45px;
+    font-size: 15px;
+  }
+
+  .cancel-btn,
+  .calculate-btn {
+    height: 45px;
+    font-size: 15px;
+  }
 }

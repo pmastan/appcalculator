@@ -4,211 +4,179 @@ import Header from "../components/Header";
 import Display from "../components/Display";
 import ButtonGrid from "../components/ButtonGrid";
 import HistoryPanel from "../components/HistoryPanel";
+import InterestModal from "../components/InterestModal";
 
 const Calculator = () => {
 
 
     const [expression, setExpression] = useState("");
-const [display, setDisplay] = useState("0");
-const [history, setHistory] = useState([]);
-const [showHistory, setShowHistory] = useState(false);
-  // Load history from localStorage
-  useEffect(() => {
-    const savedHistory =
-      JSON.parse(localStorage.getItem("calculatorHistory")) || [];
+    const [display, setDisplay] = useState("0");
+    const [history, setHistory] = useState([]);
+    const [showHistory, setShowHistory] = useState(false);
 
-    setHistory(savedHistory);
-  }, []);
+    const [showInterestModal, setShowInterestModal] = useState(false);
+const [interestType, setInterestType] = useState("SI");
+    // Load history from localStorage
+    useEffect(() => {
+        const savedHistory =
+            JSON.parse(localStorage.getItem("calculatorHistory")) || [];
 
-  // Save history
-  const saveHistory = (newHistory) => {
-    setHistory(newHistory);
-    localStorage.setItem(
-      "calculatorHistory",
-      JSON.stringify(newHistory)
-    );
-  };
+        setHistory(savedHistory);
+    }, []);
 
-  const handleButton = (btn) => {
-    const { type, value } = btn;
+    // Save history
+    const saveHistory = (newHistory) => {
+        setHistory(newHistory);
+        localStorage.setItem(
+            "calculatorHistory",
+            JSON.stringify(newHistory)
+        );
+    };
 
-    // Clear
-    if (value === "clear") {
-      setExpression("");
-      setDisplay("0");
-      return;
-    }
+    const handleButton = (btn) => {
+        const { type, value } = btn;
 
-    // Backspace
-    if (value === "back") {
-      const next = expression.slice(0, -1);
-      setExpression(next);
-      setDisplay(next || "0");
-      return;
-    }
+        // Clear
+        if (value === "clear") {
+            setExpression("");
+            setDisplay("0");
+            return;
+        }
 
-    // +/- Button
-    if (value === "negate") {
-      const next = expression.startsWith("-")
-        ? expression.slice(1)
-        : "-" + expression;
+        // Backspace
+        if (value === "back") {
+            const next = expression.slice(0, -1);
+            setExpression(next);
+            setDisplay(next || "0");
+            return;
+        }
 
-      setExpression(next);
-      setDisplay(next);
-      return;
-    }
+        // +/- Button
+        if (value === "negate") {
+            const next = expression.startsWith("-")
+                ? expression.slice(1)
+                : "-" + expression;
 
-    // Brackets
-    if (value === "()") {
-      const open = (expression.match(/\(/g) || []).length;
-      const close = (expression.match(/\)/g) || []).length;
+            setExpression(next);
+            setDisplay(next);
+            return;
+        }
 
-      const next =
-        expression + (open > close ? ")" : "(");
+        // Brackets
+        if (value === "()") {
+            const open = (expression.match(/\(/g) || []).length;
+            const close = (expression.match(/\)/g) || []).length;
 
-      setExpression(next);
-      setDisplay(next);
+            const next =
+                expression + (open > close ? ")" : "(");
 
-      return;
-    }
+            setExpression(next);
+            setDisplay(next);
 
-    // Equals
-    if (value === "=") {
-      if (!expression) return;
+            return;
+        }
 
-      try {
-        const result = eval(expression);
+        // Equals
+        if (value === "=") {
+            if (!expression) return;
 
-        const historyItem = {
-          id: Date.now(),
-          expression,
-          result: result.toString(),
-        };
+            try {
+                const result = eval(expression);
 
-        const updatedHistory = [
-          historyItem,
-          ...history,
-        ];
+                const historyItem = {
+                    id: Date.now(),
+                    expression,
+                    result: result.toString(),
+                };
 
-        saveHistory(updatedHistory);
+                const updatedHistory = [
+                    historyItem,
+                    ...history,
+                ];
 
-        setExpression(result.toString());
-        setDisplay(result.toString());
+                saveHistory(updatedHistory);
 
-      } catch {
-        setDisplay("Error");
-      }
+                setExpression(result.toString());
+                setDisplay(result.toString());
 
-      return;
-    }
+            } catch {
+                setDisplay("Error");
+            }
 
-    // Replace operator
-    if (type === "operator") {
-      if (expression === "" && value !== "-") return;
+            return;
+        }
 
-      const last = expression.slice(-1);
+        // Replace operator
+        if (type === "operator") {
+            if (expression === "" && value !== "-") return;
 
-      if (["+", "-", "*", "/"].includes(last)) {
-        const next =
-          expression.slice(0, -1) + value;
+            const last = expression.slice(-1);
+
+            if (["+", "-", "*", "/"].includes(last)) {
+                const next =
+                    expression.slice(0, -1) + value;
+
+                setExpression(next);
+                setDisplay(next);
+
+                return;
+            }
+        }
+if (value === "si") {
+  setInterestType("SI");
+  setShowInterestModal(true);
+  return;
+}
+
+
+     
+if (value === "ci") {
+  setInterestType("CI");
+  setShowInterestModal(true);
+  return;
+}
+
+        const next = expression + value;
 
         setExpression(next);
         setDisplay(next);
+    };
 
-        return;
-      }
-    }
+    // Delete one history item
+    const deleteRecord = (id) => {
+        const updated = history.filter(
+            (item) => item.id !== id
+        );
 
-    if (value === "si") {
-  const principal = Number(prompt("Enter Principal Amount"));
-  const rate = Number(prompt("Enter Rate (%)"));
-  const time = Number(prompt("Enter Time (Years)"));
+        saveHistory(updated);
+    };
 
-  if (
-    isNaN(principal) ||
-    isNaN(rate) ||
-    isNaN(time)
-  ) {
-    setDisplay("Invalid Input");
-    return;
-  }
+    // Clear history
+    const clearHistory = () => {
+        saveHistory([]);
+    };
 
-  const interest = (principal * rate * time) / 100;
+    const calculateInterest = ({ expression, result }) => {
 
-  setDisplay(interest.toFixed(2));
-  setExpression(`SI = ${interest.toFixed(2)}`);
+  setExpression(expression);
+  setDisplay(result);
 
   const historyItem = {
     id: Date.now(),
-    expression: `SI(${principal},${rate},${time})`,
-    result: interest.toFixed(2),
+    expression,
+    result,
   };
 
   saveHistory([historyItem, ...history]);
 
-  return;
-}
+};
 
-if (value === "ci") {
-  const principal = Number(prompt("Enter Principal Amount"));
-  const rate = Number(prompt("Enter Rate (%)"));
-  const time = Number(prompt("Enter Time (Years)"));
-
-  if (
-    isNaN(principal) ||
-    isNaN(rate) ||
-    isNaN(time)
-  ) {
-    setDisplay("Invalid Input");
-    return;
-  }
-
-  const amount =
-    principal *
-    Math.pow(1 + rate / 100, time);
-
-  const interest = amount - principal;
-
-  setDisplay(interest.toFixed(2));
-  setExpression(`CI = ${interest.toFixed(2)}`);
-
-  const historyItem = {
-    id: Date.now(),
-    expression: `CI(${principal},${rate},${time})`,
-    result: interest.toFixed(2),
-  };
-
-  saveHistory([historyItem, ...history]);
-
-  return;
-}
-
-    const next = expression + value;
-
-    setExpression(next);
-    setDisplay(next);
-  };
-
-  // Delete one history item
-  const deleteRecord = (id) => {
-    const updated = history.filter(
-      (item) => item.id !== id
-    );
-
-    saveHistory(updated);
-  };
-
-  // Clear history
-  const clearHistory = () => {
-    saveHistory([]);
-  };
-
-  // Reuse result
-  const reuseResult = (result) => {
-    setExpression(result);
-    setDisplay(result);
-    setShowHistory(false);
-  };
+    // Reuse result
+    const reuseResult = (result) => {
+        setExpression(result);
+        setDisplay(result);
+        setShowHistory(false);
+    };
 
     return (
         <div className="app">
@@ -243,6 +211,15 @@ if (value === "ci") {
                     />
 
                 )}
+
+                <InterestModal
+  open={showInterestModal}
+  type={interestType}
+  onClose={() => setShowInterestModal(false)}
+  onCalculate={calculateInterest}
+/>
+
+
 
             </main>
 
