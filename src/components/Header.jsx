@@ -1,26 +1,18 @@
 import React from "react";
 
-const Header = ({ dbStatus, showHistory, setShowHistory }) => {
+const Header = ({ showHistory, setShowHistory }) => {
   return (
     <header className="calc-header">
-      <h1>Calculator</h1>
+      <h1 className="brand">
+        Calc<span className="accent">X</span>
+      </h1>
 
-      <div className="status-row">
-        <span>
-          {dbStatus === "ok"
-            ? "🟢 MySQL Connected"
-            : dbStatus === "error"
-            ? "🔴 Backend Offline"
-            : "🟡 Checking..."}
-        </span>
-
-        <button
-          className="history-toggle"
-          onClick={() => setShowHistory(!showHistory)}
-        >
-          {showHistory ? "Calculator" : "History"}
-        </button>
-      </div>
+      <button
+        className="history-toggle"
+        onClick={() => setShowHistory(!showHistory)}
+      >
+        {showHistory ? "Calculator" : "History"}
+      </button>
     </header>
   );
 };

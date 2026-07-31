@@ -10,7 +10,7 @@ const HistoryPanel = ({
     <div className="panel history-panel">
 
       <div className="history-head">
-        <h2>History</h2>
+        <h2>Calculation History</h2>
 
         {history.length > 0 && (
           <button
@@ -24,7 +24,7 @@ const HistoryPanel = ({
 
       {history.length === 0 ? (
         <div className="empty-history">
-          No calculations yet
+          No calculations available.
         </div>
       ) : (
         <ul className="history-list">
@@ -37,15 +37,20 @@ const HistoryPanel = ({
                 className="history-expr"
                 onClick={() => reuseResult(item.result)}
               >
-                <div>{item.expression}</div>
-                <strong>= {item.result}</strong>
+                <div className="h-expr">
+                  {item.expression}
+                </div>
+
+                <div className="h-eq">
+                  = {item.result}
+                </div>
               </button>
 
               <button
                 className="del-btn"
                 onClick={() => deleteRecord(item.id)}
               >
-                ×
+                ✕
               </button>
             </li>
           ))}

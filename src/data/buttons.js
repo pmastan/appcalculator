@@ -22,5 +22,11 @@ export const BUTTONS = [
   { label: "+/−", type: "action", value: "negate" },
   { label: "0", type: "number", value: "0" },
   { label: ".", type: "number", value: "." },
+
+  { label: "SI", type: "action", value: "si" },
+
+  { label: "CI", type: "action", value: "ci" },
   { label: "=", type: "equals", value: "=" },
+
+
 ];
